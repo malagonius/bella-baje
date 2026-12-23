@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fbf4eb">
+    <meta name="description" content="Un piccolo calendario di parole dolci, una per ogni giorno.">
+    <link rel="icon" href="/cuore.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icona-192.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/stile.css?v=6">
+    <script type="module" src="/app.js?v=6"></script>
+    <title>Bella Baje · Un pensiero per te</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <img src="/cuore.svg" alt="" width="34" height="34">
+      <span>Bella Baje</span>
+    </header>
+    <main>
+      <div class="intro">
+        <p class="soprattitolo">Un piccolo calendario d’amore</p>
+        <h1>Ciao, <em>amore mio.</em></h1>
+        <p>Un angolino tutto tuo, un pensiero alla volta.</p>
+      </div>
+
+      <section class="giorno" aria-labelledby="titolo-giorno">
+        <img class="rametto rametto-sinistra" src="/rametto.svg" alt="" width="120" height="165">
+        <img class="rametto rametto-destra" src="/rametto.svg" alt="" width="120" height="165">
+        <h2 class="soprattitolo" id="titolo-giorno">Il pensiero di oggi</h2>
+        <div class="navigazione">
+          <button class="freccia" id="giorno-prima" type="button" aria-label="Giorno precedente" disabled>‹</button>
+          <time id="data"></time>
+          <button class="freccia" id="giorno-dopo" type="button" aria-label="Giorno successivo" disabled>›</button>
+        </div>
+        <div class="separatore" aria-hidden="true">✦</div>
+        <blockquote id="pensiero" aria-live="polite">Il tuo pensiero sta arrivando…</blockquote>
+        <p class="firma">Con tutto il mio amore</p>
+        <div class="azioni">
+          <button class="azione" id="salva-giorno" type="button" aria-pressed="false">♡ Salva</button>
+          <button class="azione" id="manda-giorno" type="button">✉ Manda a Mattia</button>
+        </div>
+        <button class="torna" id="torna-oggi" type="button" hidden>Torna a oggi</button>
+      </section>
+
+      <section class="grazie" aria-labelledby="titolo-grazie">
+        <h2 id="titolo-grazie">Il mio grazie di oggi</h2>
+        <p>Una piccola cosa bella da ricordare.</p>
+        <textarea id="grazie" rows="2" maxlength="280" aria-labelledby="titolo-grazie" placeholder="Oggi sono grata per…"></textarea>
+        <p class="stato" id="stato-grazie" aria-live="polite"></p>
+      </section>
+
+      <section class="amore" aria-labelledby="titolo-amore">
+        <div class="busta" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="7.5" width="25" height="17" rx="3"/>
+            <path d="m5 9 9 7a3 3 0 0 0 4 0l9-7"/>
+          </svg>
+        </div>
+        <h2 id="titolo-amore">Un abbraccio in più?</h2>
+        <p>Per quando hai voglia di sentirti un po’ più vicina a me.</p>
+        <button id="abbraccio" type="button" disabled><span aria-hidden="true">♡</span> Ho bisogno d’amore</button>
+        <blockquote id="extra" aria-live="polite"></blockquote>
+        <div class="azioni" id="azioni-extra" hidden>
+          <button class="azione" id="salva-extra" type="button" aria-pressed="false">♡ Salva</button>
+          <button class="azione" id="manda-extra" type="button">✉ Manda a Mattia</button>
+        </div>
+      </section>
+
+      <section class="preferiti" aria-labelledby="titolo-preferiti" hidden>
+        <h2 id="titolo-preferiti">I tuoi preferiti</h2>
+        <p>I pensieri che hai voluto tenere vicino.</p>
+        <ul id="lista-preferiti"></ul>
+      </section>
+
+      <section class="archivio" aria-labelledby="titolo-archivio">
+        <h2 id="titolo-archivio">Sfoglia i giorni passati</h2>
+        <p>Tocca un giorno per rileggere il suo pensiero.</p>
+        <div class="mese">
+          <button class="freccia" id="mese-prima" type="button" aria-label="Mese precedente">‹</button>
+          <h3 id="nome-mese" aria-live="polite"></h3>
+          <button class="freccia" id="mese-dopo" type="button" aria-label="Mese successivo">›</button>
+        </div>
+        <div class="settimana" aria-hidden="true">
+          <span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span>
+        </div>
+        <div class="griglia" id="griglia"></div>
+      </section>
+
+      <noscript><p class="avviso">Per leggere i messaggi, attiva JavaScript nel browser.</p></noscript>
+      <footer>
+        <span aria-hidden="true">♡</span> Un giorno alla volta, sempre con te.
+      </footer>
+    </main>
+    <p class="avviso-breve" id="avviso" role="status"></p>
+  </body>
+</html>

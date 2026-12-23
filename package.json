@@ -1,0 +1,15 @@
+{
+  "name": "bella-baje",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "dev": "http-server public -a 127.0.0.1 -p 8788 -c-1",
+    "test": "node --test",
+    "deploy": "cf deploy ./public"
+  },
+  "devDependencies": {
+    "cf": "1.3.0",
+    "http-server": "^14.1.1"
+  }
+}
